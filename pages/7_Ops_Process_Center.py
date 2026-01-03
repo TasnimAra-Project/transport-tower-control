@@ -49,7 +49,8 @@ c1, c2, c3, c4 = st.columns(4)
 c1.metric("Status", row["status"])
 c2.metric("Owner", row["owner"])
 c3.metric("Version", str(row["version"]))
-c4.metric("Next Review", pd.to_datetime(row["next_review_date"]).date())
+c4.metric("Next Review", pd.to_datetime(row["next_review_date"]).strftime("%Y-%m-%d"))
+
 
 st.markdown("**Change log**")
 st.write(row["change_log"])

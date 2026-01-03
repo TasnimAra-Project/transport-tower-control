@@ -93,7 +93,8 @@ def at_risk_loads(df: pd.DataFrame) -> pd.DataFrame:
     tmp = df.join(carrier_hist, on="carrier")
 
     # Normalize drivers into 0..1
-    dwell = tmp.get("dwell_hours", 0).astype(float).clip(lower=0)
+    dwell = tmp["dwell_hours"].astype(float).clip(lower=0) if "dwell_hours" in tmp.columns else 0.0
+
     dwell_n = (dwell / 10.0).clip(0, 1)
 
     otp_risk = (1 - tmp["hist_otp"]).clip(0, 1)
